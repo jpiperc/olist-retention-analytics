@@ -2,6 +2,20 @@
 
 Análisis *end-to-end* de retención por cohortes, segmentación RFM y predicción de *churn* sobre el dataset público de *e-commerce* de Olist (Brasil, 2016–2018), utilizando PostgreSQL, SQLAlchemy, Python y scikit-learn.
 
+## El Problema de Negocio
+
+Una empresa de comercio electrónico ha crecido en volumen de pedidos, pero enfrenta una baja tasa de recompra después del primer pedido y una fuga acelerada de clientes. El objetivo de este análisis es responder tres preguntas directas de negocio sobre las **96,478 órdenes entregadas** y **93,358 clientes únicos** del *marketplace* Olist (2016–2018):
+
+1. **¿Dónde se concentra el valor y cómo impactan los costos operativos en la recompra?**
+   - Evaluación de ingresos por productos (`total_products_price`), carga logística (`total_freight_value`) y valor total de orden (`total_order_value`), identificando cómo el ticket promedio y el costo de envío influyen en la probabilidad de retorno del cliente.
+
+2. **¿Cómo se comporta la retención por cohortes?**
+   - Seguimiento mensual desde la primera compra (`cohort_month` vs. `cohort_index`) para medir en qué momento exacto cae la actividad de los clientes nuevos (observando que la recompra mensual cae desde el mes 1 a un rango de **0.1% a 0.7%**, con ~97.0% de clientes de una sola compra).
+
+3. **¿A quiénes debemos priorizar hoy para evitar que se vayan?**
+   - Construcción de segmentos accionables mediante **RFM** (*Recency, Frequency, Monetary* — identificando 1,592 clientes recurrentes en riesgo y 36,129 clientes de una compra dormidos) combinada con un modelo *baseline* de **probabilidad de fuga (*churn*)** a 90 días sin *data leakage*.
+   
+
 ## Estructura del proyecto
 
 ```text
