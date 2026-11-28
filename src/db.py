@@ -1,3 +1,4 @@
+"""Módulo de conexión a PostgreSQL mediante SQLAlchemy y variables de entorno."""
 import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
